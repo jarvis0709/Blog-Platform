@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Login - Blog Platform{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4 fw-bold">Welcome Back</h2>
+                    <form id="login-form" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" required minlength="3">
+                            <div class="invalid-feedback">Please enter your username.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required minlength="6">
+                            <div class="invalid-feedback">Password is required.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2" id="login-btn">
+                            <span class="spinner-border spinner-border-sm d-none me-2" id="login-spinner"></span>
+                            Login
+                        </button>
+                    </form>
+                    <hr class="my-4">
+                    <p class="text-center mb-0">Don't have an account? <a href="/register">Register</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+});
+</script>
+{% endblock %}
